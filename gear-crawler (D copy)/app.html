@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gear Crawler</title><link rel="icon" href="icons/48.png"><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><h1>Gear Crawler</h1>
+<nav aria-label="Sections"><a href="#search">Search</a><a href="#finds">New finds <b id="count"></b></a><a href="#alerts">Alerts</a><a href="#settings">Settings</a></nav></header>
+<main>
+<section id="search">
+  <form id="form" class="win lit"><div class="bar"><span>Search</span><button type="button" class="fold" aria-label="Collapse Search" title="Collapse"></button></div><div class="pad">
+    <div id="rows"></div>
+    <div class="adders"><button type="button" data-add="AND">Add AND field</button><button type="button" data-add="OR">Add OR field</button></div>
+    <div class="filters">
+      <div class="row"><span class="join fixed">AND</span><label for="cond">Condition</label>
+        <select id="condOp" aria-label="Condition is or is not"><option value="is">Is</option><option value="isnt">Is not</option></select>
+        <select id="cond"><option value="any">New or used</option><option value="new">New</option><option value="used">Used</option><option value="parts">For parts or broken</option></select></div>
+      <div class="row"><span class="join fixed">AND</span><label for="op">Price</label>
+        <select id="op"><option value="any">Is anything</option><option value="is">Is</option><option value="isnt">Is not</option><option value="under">Is at most</option><option value="over">Is at least</option><option value="between">Is between</option><option value="outside">Is not between</option></select>
+        <span id="minw" class="money">$<input id="min" type="number" min="0" step="any" inputmode="decimal" aria-label="Lowest price"></span><span id="and">and</span><span id="maxw" class="money">$<input id="max" type="number" min="0" step="any" inputmode="decimal" aria-label="Highest price"></span></div>
+      <div class="row checks"><label><input type="checkbox" id="titleOnly"> Words must be in the title</label><label><input type="checkbox" id="hideExtras"> Hide cables, lids, cases and manuals</label><label><input type="checkbox" id="hideParts"> Hide parts-only listings on eBay</label></div>
+    </div>
+    <div class="go"><button class="primary" id="run">Search</button><button type="button" id="alert">Save as alert</button><button type="button" id="reset" class="quiet">Start over</button></div></div>
+    <p id="reads" aria-live="polite"></p>
+  </form>
+  <div class="win" id="openwin" hidden><div class="bar"><span>Open this search on</span><button type="button" class="fold" aria-label="Collapse Open this search on" title="Collapse"></button></div><div id="open" class="pad"></div></div>
+  <div class="win" id="reswin" hidden><div class="bar"><span>Results</span><button type="button" class="fold" aria-label="Collapse Results" title="Collapse"></button></div><div class="pad"><div id="load" role="progressbar" aria-label="Search progress"><i></i></div><div id="status" aria-live="polite"></div>
+  <div id="bar" hidden><p id="total"></p><label>Sort by <select id="sort"><option value="best">Best match</option><option value="newest">Newest</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label></div></div>
+  <ol id="results" class="items"></ol><button id="more" hidden>Show more</button></div>
+</section>
+<section id="finds" hidden></section>
+<section id="alerts" hidden></section>
+<section id="settings" hidden></section>
+</main><div id="toast" role="status"></div>
+<script type="module" src="app.js"></script></body></html>
